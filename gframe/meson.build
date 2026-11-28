@@ -186,6 +186,7 @@ edopro_deps = [
 	sqlite3_dep,
 	lzma_dep,
 	sound_deps,
+	bundled_font_dep,
 ]
 
 if host_machine.system() == 'windows'

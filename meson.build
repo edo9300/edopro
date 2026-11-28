@@ -9,10 +9,24 @@ if get_option('cpp_rtti') == false
 	add_project_arguments('-fno-rtti', language: 'objcpp')
 endif
 
-ocgcore_proj = subproject('ocgcore',  default_options: ['default_library=static'])
+ocgcore_proj = subproject('ocgcore', default_options: ['default_library=static'])
 ocgcore = ocgcore_proj.get_variable('ocgcore_dep')
 
-irrlicht_dep = dependency('irrlicht_edopro', fallback: ['Irrlicht', 'irrlicht_dep'])
+irrlicht_dep = dependency('irrlicht_edopro', fallback: ['Irrlicht', 'irrlicht_dep'], default_options: ['default_library=static'])
+
+bundled_font_dep = dependency('', required: false)
+if get_option('bundled-font') != ''
+	prog_lua = find_program('lua', 'lua5.5', 'lua5.4', 'lua5.3', 'lua5.2', 'lua5.1')
+	bundled_font_c = custom_target(
+		'bundled_font',
+		input: files('tools/bin2c.lua', get_option('bundled-font')),
+		output: 'bundled_font.cpp',
+		command: [
+			prog_lua, '@INPUT0@', '@INPUT1@', '@OUTPUT@',
+		]
+	)
+	bundled_font_dep = declare_dependency(sources: bundled_font_c)
+endif
 
 freetype2_dep = dependency('freetype2')
 libgit2_dep = dependency('libgit2')

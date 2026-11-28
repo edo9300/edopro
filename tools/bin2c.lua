@@ -109,7 +109,7 @@ local function CreateBinaryData(fileData, outTable)
 end
 
 -- The main() program to run
-return function(input,output)
+function main(input,output)
 	local stringName  = GetFilename(output):sub(0,-5)
 
 	local fileData = ReadBinaryFile(input)
@@ -121,4 +121,10 @@ return function(input,output)
 	outTable = CreateHeader(stringName, input, len, outTable)
 	WriteTableToFile(output, outTable)
 
+end
+
+if arg and arg[2] then
+	main(arg[1],arg[2])
+else
+	return main
 end
