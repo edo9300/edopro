@@ -73,8 +73,11 @@ endif
 compile_args = []
 extra_include_dirs = []
 
+exe_name = 'ygopro'
+
 if get_option('dynamic-core') == true
 	compile_args += ['-DYGOPRO_BUILD_DLL']
+	exe_name = 'ygoprodll'
 endif
 
 if sounds.contains('sfml')
@@ -203,7 +206,7 @@ elif host_machine.system() == 'darwin'
 endif
 
 ygopro = executable(
-	'ygopro',
+	exe_name,
 	include_directories : [
 		'./',
 	] + extra_include_dirs,
