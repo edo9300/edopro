@@ -89,7 +89,7 @@ if sounds.contains('irrklang')
 endif
 
 if sounds.contains('miniaudio')
-	if host_machine.subsystem() == 'ios'
+	if host_machine.system() == 'darwin' and host_machine.subsystem() == 'ios'
 		add_languages('objcpp', native: false)
 		cat = find_program('cat')
 		to_objc = generator(cat,
@@ -144,18 +144,20 @@ if host_machine.system() == 'windows' or host_machine.system() == 'cygwin'
 	)
 endif
 
-if host_machine.subsystem() == 'macos'
-	add_languages('objc', 'objcpp', native: false)
-	ygopro_sources += [
-		'OSX/porting_osx.mm',
-		'discord_register_url_osx.m',
-	]
-elif host_machine.subsystem().startswith('ios')
-	add_languages('objc')
-	ygopro_sources += [
-		'iOS/COSiOSOperator.mm',
-		'iOS/porting_ios.mm',
-	]
+if host_machine.system() == 'darwin'
+	if host_machine.subsystem() == 'macos'
+		add_languages('objc', 'objcpp', native: false)
+		ygopro_sources += [
+			'OSX/porting_osx.mm',
+			'discord_register_url_osx.m',
+		]
+	elif host_machine.subsystem().startswith('ios')
+		add_languages('objc')
+		ygopro_sources += [
+			'iOS/COSiOSOperator.mm',
+			'iOS/porting_ios.mm',
+		]
+	endif
 endif
 
 if get_option('pics') != ''
