@@ -73,6 +73,10 @@ endif
 compile_args = []
 extra_include_dirs = []
 
+if get_option('dynamic-core') == true
+	compile_args += ['-DYGOPRO_BUILD_DLL']
+endif
+
 if sounds.contains('sfml')
 	ygopro_sources += 'SoundBackends/sfml/sound_sfml.cpp'
 	compile_args += '-DYGOPRO_USE_SFML'
