@@ -147,7 +147,7 @@ local ygopro_config=function(static_core)
 		kind "ConsoleApp"
 		files "ygopro.rc"
 		externalincludedirs { "../irrlicht/include" }
-		dofile("../irrlicht/defines.lua")
+		dofile("../subprojects/Irrlicht/defines.lua")
 
 	filter { "system:windows", "action:vs*" }
 		files "ygopro.exe.manifest"

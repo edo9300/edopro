@@ -12,7 +12,7 @@ endif
 ocgcore_proj = subproject('ocgcore',  default_options: ['default_library=static'])
 ocgcore = ocgcore_proj.get_variable('ocgcore_dep')
 
-subdir('irrlicht')
+irrlicht_dep = dependency('irrlicht_edopro', fallback: ['Irrlicht', 'irrlicht_dep'])
 
 freetype2_dep = dependency('freetype2')
 libgit2_dep = dependency('libgit2')

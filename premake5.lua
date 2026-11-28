@@ -323,7 +323,7 @@ workspace "ygo"
 	end
 	include "gframe"
 	if os.istarget("windows") or os.istarget("haiku") then
-		include "irrlicht"
+		include "subprojects/Irrlicht"
 	end
 	if os.istarget("macosx") and _OPTIONS["discord"] then
 		include "discord-launcher"

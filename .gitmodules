@@ -1,3 +1,6 @@
 [submodule "ocgcore"]
 	path = subprojects/ocgcore
 	url = https://github.com/edo9300/ygopro-core.git
+[submodule "subprojects/Irrlicht"]
+	path = subprojects/Irrlicht
+	url = https://github.com/edo9300/irrlicht1-8-4

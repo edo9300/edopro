@@ -204,8 +204,8 @@ ygopro = executable(
 	include_directories : [
 		'./',
 	] + extra_include_dirs,
-	cpp_args : compile_args + irrlicht_defines,
-	objcpp_args : compile_args + irrlicht_defines,
+	cpp_args : compile_args,
+	objcpp_args : compile_args,
     dependencies: edopro_deps,
     sources: ygopro_sources,
 )
