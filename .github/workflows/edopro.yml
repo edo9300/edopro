@@ -84,13 +84,13 @@ jobs:
           - deploy_name: windows-mingw
             package_name: installed_x86-windows-mingw-static.zip
             mingw_variant: -msvcrt
-            vcpkg_triplet: -mingw-static
-            extra_cflags: ""
+            vcpkg_triplet: x86-mingw-static
+            cross_target: mingw-lite-nt4-
           - deploy_name: windows-mingw-nt4
             package_name: installed_x86-windows-mingw-nt4-static.zip
             mingw_variant: _486-msvcrt_win98
-            vcpkg_triplet: -i486-mingw-static
-            extra_cflags: "-march=i486"
+            vcpkg_triplet: x86-i486-mingw-static
+            cross_target: mingw-lite-nt4-
     env:
       DEPLOY_BRANCH: ${{ format('travis-{0}', matrix.deploy_name) }}
       TRAVIS_OS_NAME: linux
@@ -98,13 +98,9 @@ jobs:
       DXSDK_DIR: /tmp/d3d9sdk/
       VCPKG_ROOT: /tmp/vcpkg2
       BUILD_CONFIG: release
-      ARCH: win32
       MINGW_LITE_VARIANT: ${{ matrix.mingw_variant }}
       VCPKG_TRIPLET: ${{ matrix.vcpkg_triplet }}
-      EXTRA_CFLAGS: ${{ matrix.extra_cflags }}
-      CC: /usr/local/bin/i686-w64-mingw32-gcc
-      CXX: /usr/local/bin/i686-w64-mingw32-g++
-      AR: /usr/local/bin/i686-w64-mingw32-gcc-ar
+      MESON_CROSS_FILE: ${{ format('travis/{0}cross.txt', matrix.cross_target) }}
     steps:
     - name: Set custom env vars
       shell: bash
@@ -116,6 +112,10 @@ jobs:
         repository: ${{github.event.pull_request.head.repo.full_name}}
         fetch-depth: 1
         submodules: recursive
+    - name: Install meson and lua
+      run: |
+        sudo apt update
+        sudo apt install meson lua5.4
     - name: Install mingw lite toolchain
       shell: bash
       run: ./travis/install_mingw_lite.sh
@@ -127,12 +127,12 @@ jobs:
       run: ./travis/dependencies.sh
     - name: Build
       shell: bash
-      run: ./travis/build.sh
+      run: ./travis/build_meson.sh
     - name: Predeploy
       shell: bash
       run: |
         export CV2PDB="docker run --rm --volume $PWD:/work ghcr.io/projectignis/cv2pdb_builder:master"
-        ./travis/predeploy.sh
+        ./travis/predeploy_meson.sh
     - name: Deploy
       if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
       shell: bash

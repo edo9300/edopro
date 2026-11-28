@@ -1,6 +1,6 @@
 project('edopro', ['c', 'cpp'],
 	license : 'AGPL-3.0-or-later',
-	default_options : ['cpp_std=c++17', 'warning_level=3', 'cpp_rtti=false', 'backend_startup_project=ygopro'],
+	default_options : ['cpp_std=c++17', 'warning_level=3', 'cpp_rtti=false'],
 	version : '41.0.2',
 )
 

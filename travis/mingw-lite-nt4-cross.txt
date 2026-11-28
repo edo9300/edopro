@@ -1,0 +1,17 @@
+[built-in options]
+c_args = ['-municode', '-D_UNICODE', '-ffat-lto-objects', '-march=i486']
+cpp_args = ['-municode', '-D_UNICODE', '-ffat-lto-objects', '-march=i486']
+cpp_link_args = ['-municode']
+
+[binaries]
+c = '/usr/local/bin/i686-w64-mingw32-gcc'
+cpp = '/usr/local/bin/i686-w64-mingw32-g++'
+ar = '/usr/local/bin/i686-w64-mingw32-ar'
+windres = '/usr/local/bin/i686-w64-mingw32-windres'
+strip = '/usr/local/bin/i686-w64-mingw32-strip'
+
+[host_machine]
+system = 'windows'
+cpu_family = 'x86'
+cpu = 'x86'
+endian = 'little'
