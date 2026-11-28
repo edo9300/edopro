@@ -51,17 +51,6 @@ if [[ "$TARGET_OS" == "windows" ]]; then
         rm -rf irrKlang-tmp
         rm irrKlang-32bit-1.6.0.zip
     fi
-
-    curl --retry 5 --connect-timeout 30 --location --remote-header-name --remote-name https://github.com/edo9300/irrlicht1-8-4/archive/1.9-custom.zip
-    echo Extracting irrlicht... this may take some time.
-    unzip -uo irrlicht1-8-4-1.9-custom.zip > /dev/null
-    mv irrlicht1-8-4-1.9-custom/include irrlicht/include
-    # Technically, only code files need to be moved, and code files in lzma and aesGladman, but this is easier
-    mv irrlicht1-8-4-1.9-custom/source/Irrlicht irrlicht/src
-    rm -rf irrlicht1-8-4-1.9-custom
-    rm irrlicht1-8-4-1.9-custom.zip
-    # We will build against vcpkg-provided versions of these libs
-    rm -rf irrlicht/src/bzip2 irrlicht/src/jpeglib irrlicht/src/libpng irrlicht/src/zlib
 fi
 
 

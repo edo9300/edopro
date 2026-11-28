@@ -146,7 +146,7 @@ local ygopro_config=function(static_core)
 	filter "system:windows"
 		kind "ConsoleApp"
 		files "ygopro.rc"
-		externalincludedirs { "../irrlicht/include" }
+		externalincludedirs { "../subprojects/Irrlicht/include" }
 		dofile("../subprojects/Irrlicht/defines.lua")
 
 	filter { "system:windows", "action:vs*" }
@@ -165,7 +165,7 @@ local ygopro_config=function(static_core)
 		links { "sqlite3", "event", "event_pthreads", "dl", "git2", "ssh2" }
 
 	filter "system:haiku"
-		externalincludedirs { "../irrlicht/include" }
+		externalincludedirs { "../subprojects/Irrlicht/include" }
 		links { "sqlite3", "event", "event_pthreads", "fmt", "curl", "freetype", "git2", "ssh2", "network" }
 		links { "png", "bz2" }
 		links { "jpeg" , "z" }
