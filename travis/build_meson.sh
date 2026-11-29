@@ -37,7 +37,7 @@ else
     PROCS=$(nproc)
 fi
 
-VCPKG_PATH=$VCPKG_ROOT/installed/$VCPKG_TRIPLET
+VCPKG_PATH=$(readlink -f $VCPKG_ROOT/installed/$VCPKG_TRIPLET)
 LIBDIR=$VCPKG_PATH/lib
 if [[ "$BUILD_CONFIG" == "release" ]]; then
 	MESON_FLAGS="$MESON_FLAGS -Db_lto=true -Db_lto_threads=$PROCS"
