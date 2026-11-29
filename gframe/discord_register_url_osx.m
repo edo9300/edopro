@@ -3,8 +3,6 @@
 
 #import <AppKit/AppKit.h>
 
-#include "discord_register.h"
-
 void RegisterURL(const char* applicationId)
 {
 	@autoreleasepool {

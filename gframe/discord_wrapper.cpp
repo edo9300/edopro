@@ -8,14 +8,17 @@
 #include <IGUIStaticText.h>
 #include <IGUITabControl.h>
 #include <IGUIWindow.h>
-#include "discord_register.h"
-#include "discord_rpc.h"
+#include <discord_register.h>
+#include <discord_rpc.h>
 #include "game.h"
 #include "duelclient.h"
 #include "logging.h"
 #include "config.h"
 #include "server_lobby.h"
 #include "fmt.h"
+#if EDOPRO_MACOS
+extern "C" void RegisterURL(const char* applicationId);
+#endif
 #endif
 #include "text_types.h"
 #include "discord_wrapper.h"
