@@ -9,6 +9,11 @@ if get_option('cpp_rtti') == false
 	add_project_arguments('-fno-rtti', language: 'objcpp')
 endif
 
+if host_machine.system() == 'windows'
+	add_global_arguments('-municode', '-DUNICODE', '-D_UNICODE', language: ['c','cpp'])
+	add_global_link_arguments('-municode', language: ['c','cpp'])
+endif
+
 ocgcore_proj = subproject('ocgcore', default_options: ['default_library=static'])
 ocgcore = ocgcore_proj.get_variable('ocgcore_dep')
 
