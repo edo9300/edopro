@@ -19,7 +19,7 @@ sfml_sources = [
 	'src/SoundStream.cpp',
 ]
 
-flag_dep = dependency('flac')
+flac_dep = dependency('flac')
 vorbisfile_dep = dependency('vorbisfile')
 if host_machine.system() == 'darwin'
 	openal_dep = dependency('appleframeworks', modules: 'OpenAL')
@@ -44,7 +44,7 @@ sfml_lib = static_library(
 	include_directories: sfml_inc + include_directories('external/headers'),
 	sources: sfml_sources,
     dependencies: [
-        flag_dep,
+        flac_dep,
 		vorbisfile_dep,
 		openal_dep,
 		mpg123_dep,
