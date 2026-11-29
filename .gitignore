@@ -37,6 +37,7 @@ CMakeLists.txt.user
 /.idea/
 
 /deploy/
+.qtcreator
 premake5
 premake5.exe
 /freetype/*
