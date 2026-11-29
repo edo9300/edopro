@@ -5,6 +5,7 @@
 #include <cctype>
 #include <cwctype>
 #include <functional>
+#include <iterator>
 #include <map>
 #include <memory> // unique_ptr
 #include <string>
