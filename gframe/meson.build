@@ -172,9 +172,6 @@ endif
 if get_option('covers') != ''
 	compile_args += '-DDEFAULT_COVER_URL="' + get_option('covers') + '"'
 endif
-if get_option('discord') != ''
-	compile_args += '-DDISCORD_APP_ID="' + get_option('discord') + '"'
-endif
 if get_option('update-url') != ''
 	compile_args += '-DUPDATE_URL="' + get_option('update-url') + '"'
 endif
@@ -193,6 +190,10 @@ edopro_deps = [
 	sound_deps,
 	bundled_font_dep,
 ]
+if get_option('discord') != ''
+	compile_args += '-DDISCORD_APP_ID="' + get_option('discord') + '"'
+	edopro_deps += dependency('discord-rpc')
+endif
 
 if host_machine.system() == 'windows'
 	edopro_deps += cpp.find_library('ws2_32')
