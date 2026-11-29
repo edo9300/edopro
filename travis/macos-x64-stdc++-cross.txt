@@ -1,0 +1,20 @@
+[built-in options]
+c_args = []
+cpp_args = []
+cpp_link_args = ['/opt/cctools/clang/lib/clang/22/lib/darwin/libclang_rt.osx.a', '-L/opt/cctools/x86_64-apple-darwin21.4/lib']
+objcpp_link_args = ['/opt/cctools/clang/lib/clang/22/lib/darwin/libclang_rt.osx.a', '-L/opt/cctools/x86_64-apple-darwin21.4/lib']
+
+[binaries]
+c = '/opt/cctools/bin/x86_64-apple-darwin21.4-clang'
+cpp = '/opt/cctools/bin/x86_64-apple-darwin21.4-clang++-gstdc++'
+objc = '/opt/cctools/bin/x86_64-apple-darwin21.4-clang'
+objcpp = '/opt/cctools/bin/x86_64-apple-darwin21.4-clang++-gstdc++'
+ar = '/opt/cctools/bin/x86_64-apple-darwin21.4-ar'
+strip = '/opt/cctools/bin/x86_64-apple-darwin21.4-strip'
+
+[host_machine]
+system = 'darwin'
+subsystem = 'macos'
+cpu_family = 'x64'
+cpu = 'x64'
+endian = 'little'
