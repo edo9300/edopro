@@ -16,7 +16,6 @@ jobs:
     env:
       DEPLOY_BRANCH: travis-windows
       TRAVIS_OS_NAME: windows
-      DXSDK_DIR: /c/d3d9sdk/
       VCPKG_ROOT: /c/vcpkg2
       BUILD_CONFIG: release
       ARCH: x86
@@ -95,7 +94,6 @@ jobs:
       DEPLOY_BRANCH: ${{ format('travis-{0}', matrix.deploy_name) }}
       TRAVIS_OS_NAME: linux
       TARGET_OS: windows
-      DXSDK_DIR: /tmp/d3d9sdk/
       VCPKG_ROOT: /tmp/vcpkg2
       BUILD_CONFIG: release
       MINGW_LITE_VARIANT: ${{ matrix.mingw_variant }}
