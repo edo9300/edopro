@@ -92,7 +92,7 @@ if sounds.contains('irrklang')
 endif
 
 if sounds.contains('miniaudio')
-	if host_machine.system() == 'darwin' and host_machine.subsystem() == 'ios'
+	if host_machine.system() == 'darwin' and host_machine.subsystem().startswith('ios')
 		add_languages('objcpp', native: false)
 		cat = find_program('cat')
 		to_objc = generator(cat,

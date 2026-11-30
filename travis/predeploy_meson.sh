@@ -67,10 +67,10 @@ function bundle_if_exists {
 }
 
 function bundle_if_exists_ios {
-    if [[ -f build/gframe/$1.app ]]; then
+    if [[ -f build/gframe/$1 ]]; then
         mkdir -p deploy/$1.app
         # Binary seems to be incorrectly named with the current premake
-        cp build/gframe/$1.app deploy/$1.app/$1
+        cp build/gframe/$1 deploy/$1.app/$1
 
         # Fakesign binary
         ldid -S deploy/$1.app/$1

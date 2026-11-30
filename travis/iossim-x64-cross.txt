@@ -1,0 +1,21 @@
+[built-in options]
+c_args = []
+cpp_args = []
+cpp_link_args = ['/opt/cctools/darwin/libclang_rt.iossim.a', '-Wl,-dead_strip_dylibs']
+objcpp_link_args = ['/opt/cctools/darwin/libclang_rt.iossim.a', '-Wl,-dead_strip_dylibs']
+
+[binaries]
+c = '/opt/cctools/bin/x86_64-iphonesimulator-clang'
+cpp = '/opt/cctools/bin/x86_64-iphonesimulator-clang++'
+objc = '/opt/cctools/bin/x86_64-iphonesimulator-clang'
+objcpp = '/opt/cctools/bin/x86_64-iphonesimulator-clang++'
+ranlib = '/opt/cctools/bin/x86_64-apple-darwin11-ranlib'
+ar = '/opt/cctools/clang/bin/llvm-ar'
+strip = '/opt/cctools/clang/bin/llvm-strip'
+
+[host_machine]
+system = 'darwin'
+subsystem = 'ios-simulator'
+cpu_family = 'x64'
+cpu = 'x64'
+endian = 'little'

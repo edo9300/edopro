@@ -1,0 +1,21 @@
+[built-in options]
+c_args = []
+cpp_args = []
+cpp_link_args = ['/opt/cctools/darwin/libclang_rt.ios.a', '-Wl,-dead_strip_dylibs']
+objcpp_link_args = ['/opt/cctools/darwin/libclang_rt.ios.a', '-Wl,-dead_strip_dylibs']
+
+[binaries]
+c = '/opt/cctools/bin/armv7-iphoneos-clang'
+cpp = '/opt/cctools/bin/armv7-iphoneos-clang++'
+objc = '/opt/cctools/bin/armv7-iphoneos-clang'
+objcpp = '/opt/cctools/bin/armv7-iphoneos-clang++'
+ranlib = '/opt/cctools/bin/arm-apple-darwin11-ranlib'
+ar = '/opt/cctools/clang/bin/llvm-ar'
+strip = '/opt/cctools/clang/bin/llvm-strip'
+
+[host_machine]
+system = 'darwin'
+subsystem = 'ios'
+cpu_family = 'arm'
+cpu = 'armv7'
+endian = 'little'
