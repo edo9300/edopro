@@ -8,6 +8,65 @@ namespace ygo {
 
 ReplayStream GenericDuel::replay_stream;
 
+/*
+ * A STOC_GAME_MSG travels in a packet whose length field is 16 bits and also counts the message type byte,
+ * so its payload can be at most 0xFFFE bytes. The query of a whole location grows with the number of cards
+ * in it (about 167 bytes per Extra Deck card, 194 per card in hand), so with very large Extra Decks, hands
+ * or GYs a single MSG_UPDATE_DATA no longer fits: the length wraps and the client reads a corrupted stream
+ * (and past 0x20000 bytes the copy into net_server_write overflows it).
+ * Clients and WindBot pair the queries of a MSG_UPDATE_DATA with the cards of the location in order, and a
+ * query whose size is 0 updates nothing (the same entry used for empty zones). So an oversized update is
+ * sent as several MSG_UPDATE_DATA, each carrying the full queries of a run of cards and an empty query for
+ * every other card. A location that fits produces exactly the same single message as before.
+ */
+static constexpr size_t MAX_GAME_MSG_SIZE = 0xFFFF - 1;
+
+static std::vector<std::vector<uint8_t>> MakeUpdateDataPackets(const std::vector<uint8_t>& header, const CoreUtils::QueryStream& query, bool is_for_public_buffer, bool check_hidden) {
+	const auto& queries = query.GetQueries();
+	const size_t count = queries.size();
+	std::vector<std::vector<uint8_t>> card_queries(count);
+	size_t whole_size = header.size() + sizeof(uint32_t);
+	for(size_t i = 0; i < count; ++i) {
+		queries[i].GenerateBuffer(card_queries[i], is_for_public_buffer, check_hidden);
+		whole_size += card_queries[i].size();
+	}
+	auto make_packet = [&](size_t first, size_t last) {
+		std::vector<uint8_t> packet(header);
+		const auto size_pos = packet.size();
+		packet.resize(size_pos + sizeof(uint32_t));
+		for(size_t i = 0; i < count; ++i) {
+			if(i >= first && i < last)
+				packet.insert(packet.end(), card_queries[i].begin(), card_queries[i].end());
+			else
+				BufferIO::insert_value<uint16_t>(packet, 0);
+		}
+		const auto written_size = static_cast<uint32_t>(packet.size() - size_pos - sizeof(uint32_t));
+		memcpy(&packet[size_pos], &written_size, sizeof(uint32_t));
+		return packet;
+	};
+	std::vector<std::vector<uint8_t>> packets;
+	if(whole_size <= MAX_GAME_MSG_SIZE) {
+		packets.push_back(make_packet(0, count));
+		return packets;
+	}
+	// Size of a packet where every card is skipped; each card moved into the run adds its query instead.
+	const size_t skipped_size = header.size() + sizeof(uint32_t) + count * sizeof(uint16_t);
+	size_t first = 0;
+	while(first < count) {
+		size_t last = first;
+		size_t size = skipped_size;
+		while(last < count && size - sizeof(uint16_t) + card_queries[last].size() <= MAX_GAME_MSG_SIZE) {
+			size += card_queries[last].size() - sizeof(uint16_t);
+			++last;
+		}
+		if(last == first) // a single card larger than a whole packet cannot be split; send it anyway
+			++last;
+		packets.push_back(make_packet(first, last));
+		first = last;
+	}
+	return packets;
+}
+
 GenericDuel::GenericDuel(int team1, int team2, bool relay, int best_of) :
 	last_response(2), relay(relay), best_of(best_of), match_kill(0), swapped(false), turn_count(0), grace_period(0) {
 	players.home.resize(team1);
@@ -1380,18 +1439,19 @@ void GenericDuel::RefreshLocation(uint8_t player, uint32_t flag, uint8_t locatio
 	query.GenerateBuffer(buffer, false);
 	replay_stream.emplace_back(buffer.data(), buffer.size() - 1);
 	buffer.resize(3);
-	query.GenerateBuffer(buffer, true);
-	NetServer::SendBufferToPlayer(nullptr, STOC_GAME_MSG, buffer);
-	for(auto& dueler : (player == 0) ? players.home : players.opposing)
-		NetServer::ReSendToPlayer(dueler);
-	buffer.resize(3);
-	query.GeneratePublicBuffer(buffer);
-	NetServer::SendBufferToPlayer(nullptr, STOC_GAME_MSG, buffer);
-	for(auto& dueler : (player == 1) ? players.home : players.opposing)
-		NetServer::ReSendToPlayer(dueler);
-	for(auto pit = observers.begin(); pit != observers.end(); ++pit)
-		NetServer::ReSendToPlayer(*pit);
-	packets_cache.emplace_back(buffer.data(), buffer.size());
+	for(const auto& packet : MakeUpdateDataPackets(buffer, query, false, true)) {
+		NetServer::SendBufferToPlayer(nullptr, STOC_GAME_MSG, packet);
+		for(auto& dueler : (player == 0) ? players.home : players.opposing)
+			NetServer::ReSendToPlayer(dueler);
+	}
+	for(const auto& packet : MakeUpdateDataPackets(buffer, query, true, true)) {
+		NetServer::SendBufferToPlayer(nullptr, STOC_GAME_MSG, packet);
+		for(auto& dueler : (player == 1) ? players.home : players.opposing)
+			NetServer::ReSendToPlayer(dueler);
+		for(auto pit = observers.begin(); pit != observers.end(); ++pit)
+			NetServer::ReSendToPlayer(*pit);
+		packets_cache.emplace_back(packet.data(), packet.size());
+	}
 }
 void GenericDuel::RefreshSingle(uint8_t player, uint8_t location, uint8_t sequence, uint32_t flag) {
 	std::vector<uint8_t> buffer;
