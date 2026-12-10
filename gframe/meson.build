@@ -204,6 +204,8 @@ elif host_machine.system() == 'darwin'
 	else
 		edopro_deps += dependency('appleframeworks', modules: 'UIKit')
 	endif
+elif host_machine.system() == 'haiku'
+	edopro_deps += cpp.find_library('network')
 endif
 
 ygopro = executable(
