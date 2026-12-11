@@ -34,7 +34,11 @@
 #include <limits.h> // PATH_MAX
 using Stat = struct stat;
 #include "porting.h"
-#endif //EDOPRO_LINUX_KERNEL || EDOPRO_APPLE
+#endif //EDOPRO_POSIX
+
+#if EDOPRO_HAIKU
+#include <kernel/OS.h>
+#endif
 
 #if EDOPRO_LINUX
 #include <sys/wait.h>
@@ -186,6 +190,8 @@ namespace ygo {
 		pthread_setname_np(pthread_self(), name);
 #elif EDOPRO_APPLE
 		porting::nameThread(name);
+#elif EDOPRO_HAIKU
+		rename_thread(find_thread(nullptr), name);
 #endif //EDOPRO_WINDOWS
 	}
 
