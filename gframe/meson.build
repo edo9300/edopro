@@ -177,6 +177,7 @@ if get_option('update-url') != ''
 endif
 
 edopro_deps = [
+	mingw_overwrites_dep,
 	ocgcore,
 	irrlicht_dep,
 	freetype2_dep,

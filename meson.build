@@ -33,6 +33,11 @@ if get_option('bundled-font') != ''
 	bundled_font_dep = declare_dependency(sources: bundled_font_c)
 endif
 
+mingw_overwrites_dep = dependency('', required: false)
+if get_option('mingw-nt4-overwrites')
+	subdir('overwrites-mingw')
+endif
+
 freetype2_dep = dependency('freetype2')
 libgit2_dep = dependency('libgit2')
 fmt_dep = dependency('fmt')

@@ -15,3 +15,6 @@ system = 'windows'
 cpu_family = 'x86'
 cpu = 'i486'
 endian = 'little'
+
+[project options]
+mingw-nt4-overwrites = true

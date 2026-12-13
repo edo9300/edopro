@@ -347,14 +347,6 @@ STUB_WITH_LIBRARY(GetModuleHandleExW, BOOL, (DWORD dwFlags, LPCWSTR lpModuleName
 	return TRUE;
 }
 
-STUB_WITH_LIBRARY(AddVectoredExceptionHandler, PVOID, (ULONG First, PVECTORED_EXCEPTION_HANDLER Handler)) {
-	return NULL;
-}
-
-STUB_WITH_LIBRARY(RemoveVectoredExceptionHandler, ULONG, (PVOID Handle)) {
-	return 0;
-}
-
 STUB_WITH_LIBRARY(AttachConsole, BOOL, (DWORD dwProcessId)) {
 	SetLastError(ERROR_CALL_NOT_IMPLEMENTED);
 	return 0;
@@ -399,43 +391,6 @@ STUB_WITH_LIBRARY(GetLongPathNameW, DWORD, (LPCWSTR lpszShortPath, LPWSTR lpszLo
 }
 
 #endif
-
-#undef LIBNAME
-#define LIBNAME __TEXT("secur32.dll")
-
-STUB_WITH_LIBRARY(AcquireCredentialsHandleW, SECURITY_STATUS,
-	(SEC_CHAR *pszPrincipal, SEC_CHAR *pszPackage, ULONG fCredentialUse, PLUID pvLogonID, PVOID pAuthData,
-	SEC_GET_KEY_FN pGetKeyFn, PVOID pvGetKeyArgument, PCredHandle phCredential, PTimeStamp ptsExpiry)) {
-	return SEC_E_INTERNAL_ERROR;
-}
-
-STUB_WITH_LIBRARY(CompleteAuthToken, SECURITY_STATUS, (PCtxtHandle phContext, PSecBufferDesc pToken)) {
-	return SEC_E_INTERNAL_ERROR;
-}
-
-STUB_WITH_LIBRARY(InitializeSecurityContextW, SECURITY_STATUS,
-	(PCredHandle phCredential, PCtxtHandle phContext, PSECURITY_STRING pTargetName, unsigned long fContextReq,
-	unsigned long Reserved1, unsigned long TargetDataRep, PSecBufferDesc pInput,
-	unsigned long Reserved2, PCtxtHandle phNewContext, PSecBufferDesc pOutput,
-	unsigned long *pfContextAttr, PTimeStamp ptsExpiry)) {
-	return SEC_E_INTERNAL_ERROR;
-}
-
-STUB_WITH_LIBRARY(QuerySecurityPackageInfoW, SECURITY_STATUS, (PSECURITY_STRING pPackageName, PSecPkgInfoW *ppPackageInfo)) {
-	return SEC_E_INTERNAL_ERROR;
-}
-
-STUB_WITH_LIBRARY(DeleteSecurityContext, SECURITY_STATUS, (PCtxtHandle phContext)) {
-	return SEC_E_INVALID_HANDLE;
-}
-
-STUB_WITH_LIBRARY(FreeContextBuffer, SECURITY_STATUS, (PVOID pvContextBuffer)) {
-	return SEC_E_INVALID_HANDLE;
-}
-
-STUB_WITH_LIBRARY(FreeCredentialsHandle, SECURITY_STATUS, (PCredHandle phCredential)) {
-	return SEC_E_INVALID_HANDLE;
-}
 
 #undef LIBNAME
 #define LIBNAME __TEXT("kernel32.dll")
@@ -493,10 +448,6 @@ STUB_WITH_LIBRARY(qsort_s, void, (void* base, size_t num, size_t width, qsortfun
 	qsort(base, num, width, SortCallback);
 }
 
-STUB_WITH_LIBRARY(fopen_s, errno_t, (FILE** stream, char const* file, char const* mode)) {
-	*stream = fopen(file, mode);
-	return errno;
-}
 #endif
 
 /*
