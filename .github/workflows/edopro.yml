@@ -84,7 +84,7 @@ jobs:
             package_name: installed_x86-windows-mingw-static.zip
             mingw_variant: -msvcrt
             vcpkg_triplet: x86-mingw-static
-            cross_target: mingw-lite-nt4-
+            cross_target: mingw-lite-
           - deploy_name: windows-mingw-nt4
             package_name: installed_x86-windows-mingw-nt4-static.zip
             mingw_variant: _486-msvcrt_win98
