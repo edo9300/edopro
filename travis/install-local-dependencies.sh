@@ -12,11 +12,7 @@ curl --retry 5 --connect-timeout 30 --location --remote-header-name --remote-nam
 if [[ ! -z $USE_IRRKLANG ]]; then
     curl --retry 5 --connect-timeout 30 --location --remote-header-name --remote-name http://www.ambiera.at/downloads/irrKlang-64bit-1.6.0.zip
     echo Extracting irrKlang64...
-    if [[ "$TRAVIS_OS_NAME" == "windows" ]]; then
-        unzip -uo irrKlang-64bit-1.6.0.zip > /dev/null
-    else
-        7z x irrKlang-64bit-1.6.0.zip
-    fi
+    7z x irrKlang-64bit-1.6.0.zip
     rm -rf irrKlang
     mv irrKlang-64bit-1.6.0 irrKlang
     rm irrKlang-64bit-1.6.0.zip
@@ -42,7 +38,7 @@ if [[ "$TARGET_OS" == "windows" ]]; then
         # We wrap irrKlang32's extract because its zip has a hidden macOS directory that we don't want
         curl --retry 5 --connect-timeout 30 --location --remote-header-name --remote-name https://www.ambiera.at/downloads/irrKlang-32bit-1.6.0.zip
         echo Extracting irrKlang32...
-        unzip -uo irrKlang-32bit-1.6.0.zip -d irrKlang-tmp > /dev/null
+        7z x irrKlang-32bit-1.6.0.zip -oirrKlang-tmp > /dev/null
         # Merge 32-bit binaries into folder
         mv irrKlang-tmp/irrKlang-1.6.0/bin/win32-gcc irrKlang/bin/win32-gcc
         mv irrKlang-tmp/irrKlang-1.6.0/bin/win32-visualStudio irrKlang/bin/win32-visualStudio
@@ -57,7 +53,7 @@ fi
 if [[ "$TRAVIS_OS_NAME" == "windows" ]]; then
 	# install UPX
 	curl --retry 5 --connect-timeout 30 --location --remote-header-name --remote-name https://github.com/upx/upx/releases/download/v3.96/upx-3.96-win64.zip
-    unzip -uo upx-3.96-win64.zip > /dev/null
+    7z x upx-3.96-win64.zip > /dev/null
     mv upx-3.96-win64/upx.exe upx.exe
     rm -rf upx-3.96-win64
     rm upx-3.96-win64.zip
