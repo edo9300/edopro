@@ -368,7 +368,8 @@ int RepoManager::FetchCb(const git_indexer_progress* stats, void* payload) {
 	return pl->rm->fetchReturnValue;
 }
 
-void RepoManager::CheckoutCb([[maybe_unused]] const char* path, size_t completed_steps, size_t total_steps, void* payload) {
+template<typename checkoutCallbackRet>
+checkoutCallbackRet RepoManager::CheckoutCb([[maybe_unused]] const char* path, size_t completed_steps, size_t total_steps, void* payload) {
 	int percent;
 	if(total_steps == 0)
 		percent = CHECKOUT_PERCENTAGE;
@@ -378,6 +379,7 @@ void RepoManager::CheckoutCb([[maybe_unused]] const char* path, size_t completed
 	}
 	auto pl = static_cast<GitCbPayload*>(payload);
 	pl->rm->SetRepoPercentage(pl->path, percent);
+	return static_cast<checkoutCallbackRet>(pl->rm->fetchReturnValue.load());
 }
 
 }

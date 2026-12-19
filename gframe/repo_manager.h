@@ -95,7 +95,8 @@ private:
 	};
 	template<typename git_indexer_progress>
 	static int FetchCb(const git_indexer_progress* stats, void* payload);
-	static void CheckoutCb(const char* path, size_t completed_steps, size_t total_steps, void* payload);
+	template<typename checkoutCallbackRet>
+	static checkoutCallbackRet CheckoutCb(const char* path, size_t completed_steps, size_t total_steps, void* payload);
 };
 
 extern RepoManager* gRepoManager;
