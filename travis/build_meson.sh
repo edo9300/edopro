@@ -39,7 +39,7 @@ fi
 
 VCPKG_PATH=$(readlink -f $VCPKG_ROOT/installed/$VCPKG_TRIPLET)
 LIBDIR=$VCPKG_PATH/lib
-if [[ "$BUILD_CONFIG" == "release" ]]; then
+if [[ "$BUILD_CONFIG" == "release" && "$TARGET_OS" != "windows" ]]; then
 	MESON_FLAGS="$MESON_FLAGS -Db_lto=true"
 	if [[ "$TARGET_OS" != "macosx" && "$TARGET_OS" != "ios" ]]; then
 		 MESON_FLAGS="$MESON_FLAGS -Db_lto_threads=$PROCS"
